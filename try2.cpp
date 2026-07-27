@@ -1,7 +1,6 @@
 /**
  *    author: Saurav
- *    created: 2026.01.11 16:57:08
- *    We stop at Candidate Master in 2025
+ *    created: 2026.03.22 23:48:28
  **/
 
 /* includes and all */
@@ -70,66 +69,48 @@
 using namespace std;
 
 /* write core logic here */
-int maximalRectangle(vector<vector<char>>& arr) {
-    
-        int ans = 0;
-        int n = arr.size();
-        int m = arr[0].size();
+template <typename T> 
+class unique_ptr{
+    private:
+    T* ptr;
+    public:
+    //constructor 
 
-        vector<vector<int> > matrix(n, vector<int> (m));
-        for(int i = 0; i<n; i++){
-            for(int j = 0; j<m; j++){
-                matrix[i][j] = arr[i][j] - '0';
-            }
-        }
-
-        vector<vector<int> > dp(n, vector<int> (m));
-        for(int j = 0; j<m; j++){
-            if(matrix[n-1][j] == 0){
-                debug(j);
-                dp[n-1][j] = n-1;
-            }
-            else dp[n-1][j] = n;
-        }
-
-        for(int i = n-2; i>=0; i--){
-            for(int j = 0; j<m; j++){
-                if(matrix[i][j] == 0){
-                    dp[i][j] = i;
-                }
-                else{
-                    dp[i][j] = dp[i+1][j];
-                }
-            }
-        }
-
-
-        for(int i = 0; i<n; i++){
-            for(int j = 0; j<m; j++){
-                if(matrix[i][j] == 0) continue;
-                int best = 500;
-                for(int l = j; l<m; l++){
-                    // j se l tak all one
-                    if(matrix[i][l] == 0) break;
-                    best = min(best, dp[i][l]);
-                    ans = max(ans, (l - j +1) * (best - i));
-                }
-            }
-        }
-        return ans;
+    explicit unique_ptr(T* ptr = nullptr){
+        this -> ptr = ptr;
     }
+
+    // destructor 
+
+    ~unique_ptr{
+        delete ptr;
+    }
+
+    // delete default copy constructor and copy assignment operator
+
+    unique_ptr(const unique_ptr&) = delete;
+    unique_ptr& operator=(const unique_ptr&) = delete;
+
+    // move constructors 
+
+    unique_ptr(unique_ptr && other)noexcept{
+        ptr = other.ptr;
+        other.ptr = nullptr;
+    }
+
+    // move assignment operator 
+
+    unique_ptr& operator=(unique_ptr && other) noexcept {
+        if(this != &other){
+            delete ptr;
+            ptr = other.ptr;
+            other.ptr = nullptr;
+        }
+        return *this;
+    }
+};
 void solve(){
-    int n,m;
-    cin>>n>>m;
-    vector<vector<char> > matrix(n, vector<char> (m));
-    for(int i = 0; i<n; i++){
-        for(int j = 0; j<m; j++){
-            cin>>matrix[i][j];
-        }
-    }
-    print2d(matrix);
-    int res = maximalRectangle(matrix);
-    cout<<res<<endl;
+    
 }
 /* logic ends */
 
