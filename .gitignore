@@ -1,3 +1,100 @@
-
+# ==============================
+# macOS
+# ==============================
 .DS_Store
-.cphStress Test/optimal_output.txt
+.AppleDouble
+.LSOverride
+._*
+
+# ==============================
+# VS Code / IDE
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ==============================
+# CPH / Competitive Programming Helper
+# ==============================
+.cph/
+.cphStress Test/
+.cphStress/
+cph/
+*.cph
+*.cph.json
+
+# CPH generated test/output files
+*_output.txt
+*_input.txt
+*_test.txt
+*.in
+*.out
+
+# ==============================
+# Build artifacts
+# ==============================
+build/
+cmake-build-*/
+out/
+bin/
+obj/
+
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.dll
+
+# ==============================
+# CMake
+# ==============================
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+
+# ==============================
+# Logs / temporary files
+# ==============================
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# ==============================
+# Environment / secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Node.js
+# ==============================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# ==============================
+# Java
+# ==============================
+target/
+*.class
