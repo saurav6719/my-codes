@@ -1,6 +1,6 @@
 /**
  *    author: Saurav
- *    created: 2026.07.28 02:43:43
+ *    created: 2026.08.31 07:09:03
  **/
 
 /* includes and all */
@@ -54,8 +54,8 @@
 #define print(v)
 #define print2d(v)
 #define printmap(m)
-#define printpp(v)
 #define printset(s)
+#define printpp(v)
 #endif
 #define endl "\n"
 #define MOD 1000000007
@@ -70,10 +70,76 @@ using namespace std;
 
 /* write core logic here */
 void solve(){
-    int n; cin >> n;
-    vector<int> v(n);
-    for(int i = 0; i < n; i++) cin >> v[i];
+    int n;
+    cin>>n;
+    vector<int> a(n);
+    int gttc = 0;
+    for(int i=0;i<n;i++){
+        cin>>a[i];
+        if(a[i] >= 2){
+            gttc++;
+        }
+    }
 
+    if(n == 1){
+        if(a[0] > 2){
+            cout<<a[0]<<endl;
+        }else{
+            cout<<0<<endl;
+        }
+        return;
+    }
+
+    if(gttc == 0){
+        cout<<0<<endl;
+        return;
+    }
+    
+
+    if(gttc == 1){
+        int that = 0;
+        int ones = 0;
+        for(int i=0;i<n;i++){
+            if(a[i] >= 2){
+                that = a[i];
+            }
+            else if(a[i] == 1){
+                ones++;
+            }
+        }
+        int gaps = that;
+        cout<<that + min(ones, gaps/2)<<endl;
+        return;
+    }
+    {  
+        bool done =false;
+        int totalgaps = 0;
+        int ones = 0;
+        int sum = 0;
+        for(int i=0;i<n;i++){
+            if(a[i] >= 2){
+                int abcd = a[i] - 3;
+                if(a[i] >= 4 and done == false){
+                    done = true;
+                    abcd++;
+                }
+                totalgaps +=max(0ll, (abcd) / 2 + (abcd) % 2);
+                sum += a[i];
+            }
+            if(a[i] == 1){
+                ones++;
+            }
+        }
+        debug(sum);
+        debug(totalgaps);
+        int ans = sum + min(ones, totalgaps);
+        
+        cout<<ans<<endl;
+    }
+
+
+
+    
     
 }
 /* logic ends */
@@ -85,8 +151,8 @@ signed main(){
         freopen("Error.txt" , "w" , stderr);
     #endif
     int t;
-    //cin>>t;
-    t = 1;
+    cin>>t;
+    //t = 1;
     while(t--){
         solve();
     }
